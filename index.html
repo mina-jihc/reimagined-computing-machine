@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rest Countries</title>
+    <style>
+      body {
+        background-color: #faf7f7;
+      }
+      .top {
+        display: flex;
+        width: 100%;
+        height: 40px;
+        align-items: center;
+        border-bottom: 1px solid gray;
+        background-color: #fff;
+      }
+      .right {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin-left: 1000px;
+      }
+      .input {
+        width: 400px;
+        height: 40px;
+        margin-top: 20px;
+        margin-left: 20px;
+        border-radius: 10px;
+        border: none;
+      }
+      .search {
+        display: flex;
+        align-items: center;
+      }
+      .country {
+        margin-left: 800px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 40px;
+        padding: 40px;
+        width: 1200px;
+        height: 600px;
+      }
+      .card1 {
+        display: grid;
+        grid-column: 1/2;
+        grid-row: 1/2;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card2 {
+        display: grid;
+        grid-column: 2/3;
+        grid-row: 1/2;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card3 {
+        display: grid;
+        grid-column: 3/4;
+        grid-row: 1/2;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card4 {
+        display: grid;
+        grid-column: 4/5;
+        grid-row: 1/2;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card5 {
+        display: grid;
+        grid-column: 1/2;
+        grid-row: 2/3;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card6 {
+        display: grid;
+        grid-column: 2/3;
+        grid-row: 2/3;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card7 {
+        display: grid;
+        grid-column: 3/4;
+        grid-row: 2/3;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      .card8 {
+        display: grid;
+        grid-column: 4/5;
+        grid-row: 2/3;
+        background-color: white;
+        width: 300px;
+        height: 400px;
+      }
+      body.dark-mode {
+    background-color: black;
+    color: white;
+}
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h2 style="margin-left: 20px">Where in the world?</h2>
+      <div class="right">
+        <select name="mode" id="themeSelector">
+            <option value="light" class="llight"><img
+          src="sun.png"
+          alt=""
+          style="width: 40px; height: 40px"
+        />
+        <p>Light Mode</p></option>
+        <option value="dark" class="darkk"><img
+          src="crescent-moon.png"
+          alt=""
+          style="width: 40px; height: 40px"
+        />
+        <p>Dark Mode</p></option>
+        </select>
+      </div>
+    </div>
+    <div class="search">
+      <input type="text" placeholder="Search for a country..." class="input" />
+      <button class="search" style="padding: 10px; background-color: black; color: white; font-weight: 900; margin-left: 10px; margin-top: 12px;">Search</button>
+      <div class="country">
+        <select
+          style="
+            width: 150px;
+            height: 30px;
+            border-radius: 10px;
+            padding: 5px;
+            border: none;
+          "
+        >
+          <option class="filter" value="Filter">Filter by Region</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Asia">Asia</option>
+          <option value="Europe">Europe</option>
+          <option value="Oceania">Oceania</option>
+        </select>
+      </div>
+    </div>
+    <div class="cards">
+      <!-- <div class="card1">
+        <img src="german.jpg" alt="" style="width: 300px" />
+        <h3>Germany</h3>
+        <p>Population: 81,770,900</p>
+        <p>Region: Europe</p>
+        <p>Capital: Berlin</p>
+      </div>
+      <div class="card2">
+        <img src="usa.jpg" alt="" style="width: 300px" />
+        <h3>United States of America</h3>
+        <p>Population: 67,022,000</p>
+        <p>Region: Europe</p>
+        <p>Capital: Paris</p>
+      </div>
+      <div class="card3">
+        <img src="brazill.jpg" alt="" style="width: 300px" />
+        <h3>Brazil</h3>
+        <p>Population: 211,000,000</p>
+        <p>Region: Americas</p>
+        <p>Capital: Brasília</p>
+      </div>
+      <div class="card4">
+        <img src="icee.jpg" alt="" style="width: 300px" />
+        <h3>Iceland</h3>
+        <p>Population: 366,425</p>
+        <p>Region: Europe</p>
+        <p>Capital: Reykjavik</p>
+      </div>
+      <div class="card5">
+        <img src="b8238e131368a162e7eb59d657e9f305.jpg" alt="" style="width: 300px" />
+        <h3>Afghanistan</h3>
+        <p>Population: 38,928,000</p>
+        <p>Region: Asia</p>
+        <p>Capital: Kabul</p>
+      </div>
+      <div class="card6">
+        <img src="aland.jpg" alt="" style="width: 300px" />
+        <h3>Aland Islands</h3>
+        <p>Population: 29,884</p>
+        <p>Region: Europe</p>
+        <p>Capital: Mariehamn</p>
+      </div>
+      <div class="card7">
+        <img src="albanian.jpg" alt="" style="width: 300px" />
+        <h3>Albania</h3>
+        <p>Population: 2,877,797</p>
+        <p>Region: Europe</p>
+        <p>Capital: Tirana</p>
+      </div>
+      <div class="card8">
+        <img src="algeriiia.jpg" alt="" style="width: 300px" />
+        <h3>Algeria</h3>
+        <p>Population: 43,851,044</p>
+        <p>Region: Africa</p>
+        <p>Capital: Algiers</p>
+      </div> -->
+    </div>
+  </body>
+
+  <script src="index.js"></script>
+</html>
